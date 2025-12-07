@@ -1,0 +1,14 @@
+#!/bin/sh
+echo "Running pre-commit checks..."
+
+# Запускаем линтер и форматтер
+yarn lint && yarn format
+
+# Если всё ок — разрешаем коммит, иначе — отклоняем
+if [ $? -ne 0 ]; then
+  echo "ESLint/Prettier errors found. Fix them and try again."
+  exit 1
+fi
+
+echo "All checks passed!"
+exit 0
